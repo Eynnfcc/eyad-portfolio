@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyad Hassan | AI Engineer Portfolio</title>
+<meta name="description" content="Eyad Hassan is a Computer Science student at Nile University building AI agents, RAG systems, NLP applications and computer vision tools. Explore his projects and code.">
+<meta name="theme-color" content="#1f3dff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eyad Hassan | AI Engineer Portfolio">
+<meta property="og:description" content="AI agents, RAG, NLP and computer vision projects, built end to end.">
+<meta property="og:url" content="https://eyadhassan-cv.vercel.app/">
+<meta property="og:image" content="https://eyadhassan-cv.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eyadhassan-cv.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="bar">
+  <a class="brand" href="#top">Eyad Hassan</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    <a class="cv" href="Eyad_Hassan_CV.pdf" download>Download CV</a>
+  </nav>
+  <i id="progress"></i>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1><span><b>Building</b></span> <span><b>AI systems</b></span> <span><b>end to end.</b></span></h1>
+        <p>I'm Eyad Hassan, a Computer Science student at Nile University. I build practical AI applications, from data preparation and model evaluation to APIs and interfaces.</p>
+        <div class="row"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+      </div>
+      <figure class="photo"><div class="fit">
+        <img src="eyad-hassan-portrait.jpg" width="1144" height="1600" alt="Eyad Hassan, smiling, in a black suit" fetchpriority="high">
+        <div class="detect" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Eyad Hassan, AI developer</span></div>
+      </div></figure>
+    </section>
+
+    <section id="work" aria-label="Projects"><div class="intro band"><h2>Projects</h2><p>Open a project to see the problem, how it works and what I used. Code and write-ups are one click away.</p></div><div id="panels"></div></section>
+
+    <section id="skills" class="band"><div class="head"><h2>Skills, with proof</h2><p>Pick a skill to see where I used it.</p></div>
+      <div class="skills"><div id="skill-list"></div><div id="skill-proof" aria-live="polite"></div></div>
+    </section>
+
+    <section id="certificates" class="band"><div class="head"><h2>Certificates</h2><p>Select one to see it full size.</p></div><div id="certs"></div></section>
+  </div>
+  <article id="detail" hidden></article>
+
+  <section id="contact" class="band">
+    <h2>Let's work together.</h2>
+    <p>Open to AI internships, collaborations and practical product work.</p>
+    <div class="mail-row"><a class="email" href="mailto:eyadyazeid9750@gmail.com">eyadyazeid9750@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+    <div class="row"><a class="btn" href="https://www.linkedin.com/in/eyad-hassan-19738535a" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Eynnfcc?tab=repositories" target="_blank" rel="noopener">GitHub</a><a class="btn" href="tel:01080235578">Call 010 8023 5578</a><a class="btn solid" href="Eyad_Hassan_CV.pdf" download>Download CV</a></div>
+    <footer>© 2026 Eyad Hassan</footer>
+  </section>
+</main>
+
+<dialog id="box" aria-label="Certificate"><button class="btn" id="box-close" type="button">Close</button><img alt=""><div class="row"></div></dialog>
+<script src="projects.js"></script><script src="visuals.js"></script><script src="app.js"></script>
+</body>
+</html>
