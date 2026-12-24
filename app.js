@@ -73,7 +73,7 @@ function show(p, target) {
     document.title = p ? `${p.title} | Eyad Hassan` : 'Eyad Hassan | AI Engineer Portfolio';
     if (p) jump(0); else if (target && target.id !== 'work') target.scrollIntoView({ behavior: 'instant' });
     else { const el = $(`#p-${from?.id}`); jump(el ? panelY(el) : homeY); }
-    watch(); onScroll();
+    watch(); onScroll(); document.dispatchEvent(new Event('viewchange'));
   };
   if (!document.startViewTransition || calm.matches) { swap(); $('#main').focus({ preventScroll: true }); return; }
   tag(parts(from && p ? null : from || p));
@@ -98,11 +98,12 @@ let queued = false;
 function onScroll() {
   queued = false;
   const max = document.documentElement.scrollHeight - innerHeight;
-  $('#progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  const gsapOn = document.documentElement.classList.contains('gsap');  /* motion.js takes over */
+  if (!gsapOn) $('#progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
   let on = null;
   spots.forEach(([a, s]) => { if (s.getClientRects().length && s.getBoundingClientRect().top < innerHeight * .4) on = a; });
   spots.forEach(([a]) => a.classList.toggle('on', a === on));
-  if (home.hidden) return;
+  if (home.hidden || gsapOn) return;
   panels.forEach((p, i) => {
     const n = panels[i + 1], inner = p.firstElementChild;
     const c = n && stacked.matches && !calm.matches ? Math.max(0, Math.min(1, 1 - (n.getBoundingClientRect().top - 64) / p.offsetHeight)) : 0;
@@ -116,7 +117,7 @@ addEventListener('resize', onScroll);
 /* ---------- entrances, and drawings that move only on screen ---------- */
 $$('.head,.intro,#contact h2').forEach(e => e.classList.add('rise'));
 $$('.panel .copy').forEach(e => [...e.children].forEach((c, i) => { c.classList.add('rise'); c.style.setProperty('--d', i); }));
-const riseIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); riseIO.unobserve(e.target); } }), { threshold: .12 });
+const riseIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); riseIO.unobserve(e.target); window.onReveal?.(e.target); } }), { threshold: .12 });
 const liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: .25 });
 function watch() { $$('.rise:not(.in)').forEach(e => riseIO.observe(e)); liveIO.disconnect(); $$('.visual').forEach(e => liveIO.observe(e)); }
 
